@@ -11,6 +11,9 @@ import Home from './Components/Home/Home.jsx';
 import AddPlants from './Components/AddPlants.jsx';
 import AllPlants from './Components/AllPlants.jsx';
 import MyPlants from './Components/MyPlants.jsx';
+import Signin from './Components/Login/Signin.jsx';
+import Signup from './Components/Login/Signup.jsx';
+import AuthProvider from './Components/AuthContext/AuthProvider.jsx';
 
 const router = createBrowserRouter([
   {
@@ -32,6 +35,14 @@ const router = createBrowserRouter([
       {
         path:'/myPlants',
         Component: MyPlants
+      },
+      {
+        path: '/login',
+        Component: Signin
+      },
+      {
+        path: '/register',
+        Component: Signup
       }
     ]
   },
@@ -39,6 +50,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 )
