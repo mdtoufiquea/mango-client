@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext/AuthContext';
+import Swal from 'sweetalert2';
 
 const MyPlants = () => {
     const { users } = useContext(AuthContext);
@@ -18,9 +19,46 @@ const MyPlants = () => {
 
     console.log(plants)
 
+    const handleDelete = (_id) => {
+        console.log(_id)
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+
+                fetch(`http://localhost:3000/plants/user/${_id}`, {
+                    method: 'DELETE'
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log(data)
+                        if (data.deletedCount) {
+
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "Your Plants has been deleted.",
+                                icon: "success"
+                            });
+                        }
+                    })
+
+
+
+
+            }
+        });
+    }
+
     return (
-       <div className='md:max-w-10/12 mx-auto p-3 bg-gray-100 rounded-2xl mb-10 pb-5 mt-5'>
-             <h1 className='text-2xl md:text-4xl font-bold text-center my-10'>You Added This Plants</h1>
+        <div className='md:max-w-10/12 mx-auto p-3 bg-gray-100 rounded-2xl mb-10 pb-5 mt-5'>
+            <h1 className='text-2xl md:text-4xl font-bold text-center my-10'>You Added This Plants</h1>
 
             <div className='grid md:grid-cols-2 gap-6'>
 
@@ -36,9 +74,9 @@ const MyPlants = () => {
                             <p>{plant.description}</p>
                             <p>Add User Name: {plant.yourName}</p>
                             <div className='space-x-1 space-y-2 md:space-x-5 md:space-y-3'>
-                                <button className='py-1 px-2 rounded-sm bg-blue-500 text-white'>Details</button>
+
                                 <button className='py-1 px-2 rounded-sm bg-green-500 text-white'>Update</button>
-                                <button className='py-1 px-2 rounded-sm bg-red-500 text-white'>Delete</button>
+                                <button onClick={() => handleDelete(plant._id)} className='py-1 px-2 rounded-sm bg-red-500 text-white'>Delete</button>
                             </div>
                         </div>
                     </div>)

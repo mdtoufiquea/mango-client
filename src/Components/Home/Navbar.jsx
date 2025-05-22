@@ -1,11 +1,10 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import { AuthContext } from '../AuthContext/AuthContext';
-import { FaUserAlt } from "react-icons/fa";
 const Navbar = () => {
     const { users, signOutUser } = useContext(AuthContext)
-
+    const [showEmail, setShowEmail] = useState(false);
     const links = <>
         <NavLink to='/'><li>Home</li></NavLink>
         <NavLink to='/addPlants'><li>Add Plants</li></NavLink>
@@ -49,13 +48,21 @@ const Navbar = () => {
                 <div className="navbar-end">
 
                     <div className='flex gap-3'>
-
+                        {showEmail && users?.email && (
+                            <div>
+                                <p className='font-bold text-gray-600'>{users.email}</p>
+                               <img className='w-9 h-9 rounded-full my-auto' src={users.photoURL} alt="" />
+                            </div>
+                        )}
                         {
-                           users&&  <img className='w-9 h-9 rounded-full my-auto' src={users.photoURL}alt="" />
+                            users && <img className='w-9 h-9 rounded-full my-auto' src={users.photoURL} alt="" />
                         }
                         {
-                            users ? <button onClick={handleLogOut} className='btn 
-                            bg-gray-700 text-white'>Logout</button> : <Link to='/login'>
+                            users ? <button onClick={handleLogOut}
+                                onMouseEnter={() => setShowEmail(true)}
+                                onMouseLeave={() => setShowEmail(false)} className='btn 
+                            bg-gray-700 text-white hover:bg-gray-800
+                             '>Logout</button> : <Link to='/login'>
                                 <button className='btn bg-gray-700 text-white'>Signin</button>
                             </Link>
                         }

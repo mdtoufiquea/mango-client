@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 
 const AllPlants = () => {
     const plants = useLoaderData()
@@ -57,7 +57,10 @@ const AllPlants = () => {
                             </td>
                             <td>Add User Name<br /> <span>{plant.yourName}</span></td>
                             <th>
+                                <Link to={`/details/${plant._id}`}>
                                 <button className="btn btn-ghost btn-xs">details</button>
+                                </Link>
+                                
                             </th>
                         </tr>
 )
