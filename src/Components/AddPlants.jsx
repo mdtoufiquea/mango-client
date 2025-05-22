@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { AuthContext } from './AuthContext/AuthContext';
+import Swal from 'sweetalert2';
 
 const AddPlants = () => {
 
@@ -24,7 +25,15 @@ const AddPlants = () => {
         })
             .then(res => res.json())
             .then(data => {
-                console.log(data)
+               if(data.insertedId){
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Plant Added Successfully",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+               }
             })
 
     }

@@ -25,7 +25,7 @@ const Slider = () => {
 
 
     return (
-        <div className='md:max-w-10/12 mx-auto p-2'>
+        <div className='md:max-w-10/12 mx-auto p-2 md:p-0 my-5'>
             <div >
                 <img
                     src={images[current]}

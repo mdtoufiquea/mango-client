@@ -8,8 +8,8 @@ const Navbar = () => {
 
     const links = <>
         <NavLink to='/'><li>Home</li></NavLink>
-        <NavLink to='/allPlants'><li>All Plants</li></NavLink>
         <NavLink to='/addPlants'><li>Add Plants</li></NavLink>
+        <NavLink to='/allPlants'><li>All Plants</li></NavLink>
         <NavLink to='/myPlants'><li>My Plants</li></NavLink>
 
     </>

@@ -1,11 +1,13 @@
 import React from 'react';
 import Slider from '../Slider';
+import NewPlants from '../NewPlants';
 
 const Home = () => {
     
     return (
         <div>
         <Slider></Slider>
+        <NewPlants></NewPlants>
         </div>
     );
 };
