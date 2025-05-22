@@ -15,6 +15,7 @@ import Signin from './Components/Login/Signin.jsx';
 import Signup from './Components/Login/Signup.jsx';
 import AuthProvider from './Components/AuthContext/AuthProvider.jsx';
 import PlantsDetails from './Components/PlantsDetails.jsx';
+import UpdatePlants from './Components/UpdatePlants.jsx';
 
 const router = createBrowserRouter([
   {
@@ -50,6 +51,11 @@ const router = createBrowserRouter([
         path:'/details/:id',
         loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
         Component: PlantsDetails
+      },
+      {
+        path:'/update/:id',
+        loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+        Component: UpdatePlants
       }
     ]
   },

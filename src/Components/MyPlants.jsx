@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext/AuthContext';
 import Swal from 'sweetalert2';
+import { Link } from 'react-router';
 
 const MyPlants = () => {
     const { users } = useContext(AuthContext);
@@ -46,6 +47,9 @@ const MyPlants = () => {
                                 text: "Your Plants has been deleted.",
                                 icon: "success"
                             });
+
+                            const remaining = plants.filter(pln => pln._id !== _id);
+                            setPlants(remaining)
                         }
                     })
 
@@ -74,8 +78,10 @@ const MyPlants = () => {
                             <p>{plant.description}</p>
                             <p>Add User Name: {plant.yourName}</p>
                             <div className='space-x-1 space-y-2 md:space-x-5 md:space-y-3'>
+                                <Link to={`/update/${plant._id}`}>
+                                    <button className='py-1 px-2 rounded-sm bg-green-500 text-white'>Update</button>
+                                </Link>
 
-                                <button className='py-1 px-2 rounded-sm bg-green-500 text-white'>Update</button>
                                 <button onClick={() => handleDelete(plant._id)} className='py-1 px-2 rounded-sm bg-red-500 text-white'>Delete</button>
                             </div>
                         </div>
