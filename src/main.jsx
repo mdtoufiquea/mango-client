@@ -16,6 +16,7 @@ import Signup from './Components/Login/Signup.jsx';
 import AuthProvider from './Components/AuthContext/AuthProvider.jsx';
 import PlantsDetails from './Components/PlantsDetails.jsx';
 import UpdatePlants from './Components/UpdatePlants.jsx';
+import { HelmetProvider } from 'react-helmet-async';
 
 const router = createBrowserRouter([
   {
@@ -63,8 +64,10 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthProvider>
+    <HelmetProvider>
+      <AuthProvider>
       <RouterProvider router={router} />
     </AuthProvider>
+    </HelmetProvider>
   </StrictMode>,
 )

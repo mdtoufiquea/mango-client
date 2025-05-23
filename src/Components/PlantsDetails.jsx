@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLoaderData } from 'react-router';
 
 const PlantsDetails = () => {
@@ -6,6 +7,9 @@ const PlantsDetails = () => {
     console.log(plant)
     return (
         <div className='p-2'>
+          <Helmet>
+            <title>Mango/PlantDetails</title>
+          </Helmet>
           <div className="max-w-sm rounded-2xl overflow-hidden shadow-lg bg-white border border-gray-200 p-4 hover:shadow-xl transition duration-300 mx-auto md:my-20 my-5 ">
       <img className="w-full h-full object-cover rounded-xl" src={plant.photo} alt={plant.name} />
       <div className="mt-4 space-y-1">

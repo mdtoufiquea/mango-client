@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link, useLoaderData } from 'react-router';
 
 const AllPlants = () => {
@@ -6,6 +7,9 @@ const AllPlants = () => {
     console.log(plants)
     return (
         <div className='md:max-w-10/12 mx-auto'>
+            <Helmet>
+                <title>Mango/AllPlants</title>
+            </Helmet>
             <h1 className='text-2xl font-bold text-center'>All Plants Here</h1>
             {
 

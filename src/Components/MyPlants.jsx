@@ -3,6 +3,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext/AuthContext';
 import Swal from 'sweetalert2';
 import { Link } from 'react-router';
+import { Helmet } from 'react-helmet-async';
 
 const MyPlants = () => {
     const { users } = useContext(AuthContext);
@@ -62,6 +63,9 @@ const MyPlants = () => {
 
     return (
         <div className='md:max-w-10/12 mx-auto p-3 bg-gray-100 rounded-2xl mb-10 pb-5 mt-5'>
+            <Helmet>
+                <title>Mango/MyPlants</title>
+            </Helmet>
             <h1 className='text-2xl md:text-4xl font-bold text-center my-10'>You Added This Plants</h1>
 
             <div className='grid md:grid-cols-2 gap-6'>

@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import {  useLoaderData } from 'react-router';
 import { AuthContext } from './AuthContext/AuthContext';
 import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet-async';
 
 const UpdatePlants = () => {
     const { users } = useContext(AuthContext)
@@ -41,6 +42,9 @@ const UpdatePlants = () => {
     }
     return (
         <div className='md:max-w-10/12 mx-auto bg-gray-500 p-3 py-10 rounded-2xl mb-20 mt-10'>
+            <Helmet>
+                <title>Mango/PlantsUpdate</title>
+            </Helmet>
             <h1 className='text-2xl font-bold text-white text-center mb-7'>Add plants</h1>
             <form onSubmit={handleUpdate}>
 

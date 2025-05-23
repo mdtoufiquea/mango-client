@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../../firebase.int';
 import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet-async';
 
 const Signup = () => {
     const navigate = useNavigate();
@@ -72,6 +73,9 @@ const Signup = () => {
     return (
         <div>
             <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto md:mt-40 md:mb-60 mb-25 mt-10">
+                <Helmet>
+                    <title>Mango/Signup</title>
+                </Helmet>
                 <h1 className="text-3xl font-bold text-center">Sign Up now!</h1>
 
                 <div className="card-body">
