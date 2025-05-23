@@ -4,10 +4,10 @@ const Count = () => {
     const [count1, setCount1] = useState(0);
     const [count2, setCount2] = useState(0);
     const [count3, setCount3] = useState(0);
-    const [hasAnimated, setHasAnimated] = useState(false); // Animate once
+    const [hasAnimated, setHasAnimated] = useState(false); 
     const sectionRef = useRef(null);
 
-    // Load saved values from localStorage
+    
     useEffect(() => {
         const saved1 = parseInt(localStorage.getItem("count1")) || 0;
         const saved2 = parseInt(localStorage.getItem("count2")) || 0;
@@ -17,18 +17,17 @@ const Count = () => {
             setCount1(saved1);
             setCount2(saved2);
             setCount3(saved3);
-            setHasAnimated(true); // So that animation doesn't run again
+            setHasAnimated(true); 
         }
     }, []);
 
-    // Run animation only when visible and not already animated
     useEffect(() => {
         if (!sectionRef.current || hasAnimated) return;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting && !hasAnimated) {
-                    setHasAnimated(true); // Prevent rerun
+                    setHasAnimated(true);
                     animateCount();
                 }
             },

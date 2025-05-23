@@ -20,7 +20,6 @@ const Signup = () => {
         const photo = e.target.photo.value;
         const email = e.target.email.value;
         const password = e.target.password.value;
-        console.log(name, photo, email, password,)
 
         createUser(email, password)
             .then(result => {
