@@ -18,7 +18,7 @@ const UpdatePlants = () => {
         const updatePlant = Object.fromEntries(formdata.entries());
         console.log(updatePlant)
 
-        fetch(`http://localhost:3000/plants/user/${plant._id}`, {
+        fetch(`https://mango-server1.vercel.app/plants/user/${plant._id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'

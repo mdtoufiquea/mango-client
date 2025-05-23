@@ -7,7 +7,7 @@ const NewPlants = () => {
     console.log(plants)
 
     useEffect(() => {
-        axios.get('http://localhost:3000/plants/latest')
+        axios.get('https://mango-server1.vercel.app/plants/latest')
             .then(res => setPlants(res.data))
             .catch(err => console.error(err));
     }, []);

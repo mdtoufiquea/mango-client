@@ -7,9 +7,9 @@ const Navbar = () => {
     const [showEmail, setShowEmail] = useState(false);
     const links = <>
         <NavLink to='/'><li>Home</li></NavLink>
-        <NavLink to='/addPlants'><li>Add Plants</li></NavLink>
+        <NavLink to={users?'/addPlants': '/login'}><li>Add Plants</li></NavLink>
         <NavLink to='/allPlants'><li>All Plants</li></NavLink>
-        <NavLink to='/myPlants'><li>My Plants</li></NavLink>
+        <NavLink to={users?'/myPlants': '/login'}><li>My Plants</li></NavLink>
 
     </>
 

@@ -32,7 +32,7 @@ const router = createBrowserRouter([
       },
       {
         path: '/allPlants',
-        loader: () => fetch('http://localhost:3000/plants'),
+        loader: () => fetch('https://mango-server1.vercel.app/plants'),
         Component: AllPlants
       },
       {
@@ -49,12 +49,12 @@ const router = createBrowserRouter([
       },
       {
         path:'/details/:id',
-        loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+        loader: ({params}) => fetch(`https://mango-server1.vercel.app/plants/${params.id}`),
         Component: PlantsDetails
       },
       {
         path:'/update/:id',
-        loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+        loader: ({params}) => fetch(`https://mango-server1.vercel.app/plants/${params.id}`),
         Component: UpdatePlants
       }
     ]

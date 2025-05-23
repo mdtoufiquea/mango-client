@@ -12,7 +12,7 @@ const MyPlants = () => {
     useEffect(() => {
         if (users && users.email) {
             axios
-                .get(`http://localhost:3000/plants/user/${users.email}`)
+                .get(`https://mango-server1.vercel.app/plants/user/${users.email}`)
                 .then((res) => setPlants(res.data))
                 .catch((err) => console.error(err));
         }
@@ -34,7 +34,7 @@ const MyPlants = () => {
         }).then((result) => {
             if (result.isConfirmed) {
 
-                fetch(`http://localhost:3000/plants/user/${_id}`, {
+                fetch(`https://mango-server1.vercel.app/plants/user/${_id}`, {
                     method: 'DELETE'
                 })
                     .then(res => res.json())

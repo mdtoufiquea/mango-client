@@ -1,13 +1,13 @@
 import React, { useContext, useState } from 'react';
 import { AuthContext } from '../AuthContext/AuthContext';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { auth } from '../../firebase.int';
 import Swal from 'sweetalert2';
 
 const Signin = () => {
 
-
+    const navigate = useNavigate();
     const { signInUser, setUsers } = useContext(AuthContext)
     const [error, setError] = useState(null)
 
@@ -31,6 +31,7 @@ const Signin = () => {
                     showConfirmButton: false,
                     timer: 1500
                 });
+                navigate('/')
             }).catch(error => {
                 console.log(error)
                 setError(error.message)
@@ -51,6 +52,7 @@ const Signin = () => {
                     showConfirmButton: false,
                     timer: 1500
                 });
+                navigate('/')
             }).catch(error => {
                 console.log(error)
                 setError(error.message)

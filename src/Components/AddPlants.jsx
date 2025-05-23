@@ -16,7 +16,7 @@ const AddPlants = () => {
         const formData = new FormData(form)
         const plantData = Object.fromEntries(formData.entries());
 
-        fetch('http://localhost:3000/plants', {
+        fetch('https://mango-server1.vercel.app/plants', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
