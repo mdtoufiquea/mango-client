@@ -2,6 +2,7 @@ import React from 'react';
 import Slider from '../Slider';
 import NewPlants from '../NewPlants';
 import { Helmet } from 'react-helmet-async';
+import Count from '../Count';
 
 const Home = () => {
     
@@ -12,6 +13,7 @@ const Home = () => {
             </Helmet>
         <Slider></Slider>
         <NewPlants></NewPlants>
+        <Count></Count>
         </div>
     );
 };
