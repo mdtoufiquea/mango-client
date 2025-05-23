@@ -17,6 +17,7 @@ import AuthProvider from './Components/AuthContext/AuthProvider.jsx';
 import PlantsDetails from './Components/PlantsDetails.jsx';
 import UpdatePlants from './Components/UpdatePlants.jsx';
 import { HelmetProvider } from 'react-helmet-async';
+import Error from './Components/Error.jsx';
 
 const router = createBrowserRouter([
   {
@@ -57,6 +58,10 @@ const router = createBrowserRouter([
         path:'/update/:id',
         loader: ({params}) => fetch(`https://mango-server1.vercel.app/plants/${params.id}`),
         Component: UpdatePlants
+      },
+      {
+        path:'/*',
+        Component: Error
       }
     ]
   },
