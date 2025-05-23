@@ -78,21 +78,24 @@ const Count = () => {
     };
 
     return (
-        <div
-            ref={sectionRef}
-            className=" max-w-10/12 mx-auto rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-6 p-10 bg-gray-100 text-center"
-        >
-            <div className="bg-white p-6 rounded-lg shadow">
-                <h2 className="text-4xl font-bold text-green-600">{count1}+</h2>
-                <p className="mt-2 text-lg">Total Plants</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow">
-                <h2 className="text-4xl font-bold text-green-600">{count2}+</h2>
-                <p className="mt-2 text-lg">Total Users</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow">
-                <h2 className="text-4xl font-bold text-green-600">{count3}+</h2>
-                <p className="mt-2 text-lg">Rare Mango Types</p>
+        <div>
+            <h1 className="text-2xl md:text-4xl font-bold text-center mb-3">Our Info</h1>
+            <div
+                ref={sectionRef}
+                className=" md:max-w-10/12 mx-auto rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-6 p-2 bg-gray-100 text-center"
+            >
+                <div className="bg-white p-6 rounded-lg shadow">
+                    <h2 className="text-4xl font-bold text-green-600">{count1}+</h2>
+                    <p className="mt-2 text-lg">Total Plants</p>
+                </div>
+                <div className="bg-white p-6 rounded-lg shadow">
+                    <h2 className="text-4xl font-bold text-green-600">{count2}+</h2>
+                    <p className="mt-2 text-lg">Total Users</p>
+                </div>
+                <div className="bg-white p-6 rounded-lg shadow">
+                    <h2 className="text-4xl font-bold text-green-600">{count3}+</h2>
+                    <p className="mt-2 text-lg">Rare Mango Types</p>
+                </div>
             </div>
         </div>
     );
