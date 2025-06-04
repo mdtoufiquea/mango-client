@@ -45,7 +45,7 @@ const UpdatePlants = () => {
             <Helmet>
                 <title>Mango/PlantsUpdate</title>
             </Helmet>
-            <h1 className='text-2xl font-bold text-white text-center mb-7'>Add plants</h1>
+            <h1 className='text-2xl font-bold text-white text-center mb-7'>Update plants</h1>
             <form onSubmit={handleUpdate}>
 
                 <div className='grid md:grid-cols-2 grid-cols-1 gap-6'>
@@ -132,7 +132,7 @@ const UpdatePlants = () => {
                             defaultValue={users.displayName} placeholder="Your Name" />
                     </fieldset>
                 </div>
-                <input className='w-full bg-black text-white py-1 mt-3 rounded-xl' type="submit" value="Add Plant" />
+                <input className='w-full bg-black text-white py-1 mt-3 rounded-xl' type="submit" value="Update Plants" />
             </form>
         </div>
     );

@@ -42,7 +42,7 @@ const Count = () => {
     }, [hasAnimated]);
 
     const animateCount = () => {
-        const speed = 500;
+        const speed = 50;
 
         let current1 = 0, current2 = 0, current3 = 0;
 

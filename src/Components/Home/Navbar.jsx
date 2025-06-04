@@ -2,14 +2,15 @@ import React, { useContext, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import './Navbar.css'
 import { AuthContext } from '../AuthContext/AuthContext';
+import Swal from 'sweetalert2';
 const Navbar = () => {
     const { users, signOutUser } = useContext(AuthContext)
     const [showEmail, setShowEmail] = useState(false);
     const links = <>
         <NavLink to='/'><li>Home</li></NavLink>
-        <NavLink to={users?'/addPlants': '/login'}><li>Add Plants</li></NavLink>
+        <NavLink to={users ? '/addPlants' : '/login'}><li>Add Plants</li></NavLink>
         <NavLink to='/allPlants'><li>All Plants</li></NavLink>
-        <NavLink to={users?'/myPlants': '/login'}><li>My Plants</li></NavLink>
+        <NavLink to={users ? '/myPlants' : '/login'}><li>My Plants</li></NavLink>
 
     </>
 
@@ -17,6 +18,14 @@ const Navbar = () => {
         signOutUser()
             .then(() => {
                 console.log('logout successfully')
+
+                Swal.fire({
+                    position: "top-end",
+                    icon: "success",
+                    title: "Logout Successfully",
+                    showConfirmButton: false,
+                    timer: 1500
+                });
             }).catch(error => {
                 console.log(error)
             })
@@ -51,7 +60,7 @@ const Navbar = () => {
                         {showEmail && users?.email && (
                             <div>
                                 <p className='font-bold text-gray-600'>{users.email}</p>
-                               <img className='w-9 h-9 rounded-full my-auto' src={users.photoURL} alt="" />
+                                <img className='w-9 h-9 rounded-full my-auto' src={users.photoURL} alt="" />
                             </div>
                         )}
                         {
